@@ -1,0 +1,8 @@
+flask
+flask-cors
+python-dotenv
+bcrypt
+PyJWT
+scikit-learn
+pandas
+numpy

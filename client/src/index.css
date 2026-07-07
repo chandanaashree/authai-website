@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3 { @apply tracking-tight; }
+  html { scroll-behavior: smooth; }
+
+  /* Visible, deliberate focus ring for keyboard nav - not the browser default */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #1B4FD8;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card used across the app (hero cards, dashboard cards) */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-glass rounded-2xl
+           transition-shadow duration-300;
+  }
+
+  /* Use on cards that represent clickable/navigable content */
+  .glass-card-hover {
+    @apply hover:shadow-[0_12px_40px_0_rgba(11,30,61,0.16)] hover:border-brand-500/20
+           hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  .glass-card-dark {
+    @apply bg-navy-800/60 backdrop-blur-md border border-white/10 shadow-glass rounded-2xl;
+  }
+
+  /* Primary CTA button used on landing + auth pages */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600
+           text-white font-semibold shadow-sm hover:bg-brand-700 hover:shadow-md hover:shadow-brand-600/20
+           active:scale-[0.98] transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-navy-700/20
+           text-navy-900 font-semibold hover:bg-navy-900/5 hover:border-navy-700/30 active:scale-[0.98]
+           transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-navy-900
+           placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           hover:border-slate-300 transition-all duration-150;
+  }
+
+  .section-label {
+    @apply text-xs font-mono tracking-widest uppercase text-brand-600;
+  }
+
+  /* Nav link underline-on-hover, used in Navbar/Sidebar for a less generic feel */
+  .nav-link-underline {
+    @apply relative;
+  }
+  .nav-link-underline::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 w-0 h-px bg-brand-600 transition-all duration-200;
+  }
+  .nav-link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Ambient background blobs for the landing hero - slow, subtle, never distracting */
+  @keyframes blob-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(24px, -32px) scale(1.08); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+  .animate-blob {
+    animation: blob-float 16s ease-in-out infinite;
+  }
+  .animate-blob-delay {
+    animation: blob-float 16s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+
+  /* Glow pulse used only on a "Verified" trust ring - the one place motion signals meaning */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2.4s ease-in-out infinite;
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -1,0 +1,20 @@
+# Python
+server/venv/
+server/__pycache__/
+*.pyc
+
+# Database
+server/authai.db
+
+# Environment files
+server/.env
+
+# Node
+client/node_modules/
+
+# Build folders
+client/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
